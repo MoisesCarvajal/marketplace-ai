@@ -74,6 +74,14 @@ See the [Development Roadmap](docs/ROADMAP.md) for more details.
 
 ## Getting started
 
+### Requirements
+
+- Python 3.12
+- [uv](https://docs.astral.sh/uv/)
+- Git
+
+### Installation
+
 Clone the repository:
 
 ```bash
@@ -81,7 +89,21 @@ git clone https://github.com/MoisesCarvajal/marketplace-ai.git
 cd marketplace-ai
 ```
 
-Installation and usage instructions will be added with the first functional release.
+Create the Python environment and install dependencies:
+
+```bash
+uv sync
+```
+
+Verify the environment:
+
+```bash
+uv run python --version
+```
+
+Project dependencies are managed through `pyproject.toml` and `uv.lock`.
+
+Additional usage instructions will be added as new features are implemented.
 
 ## Documentation
 
