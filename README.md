@@ -89,13 +89,13 @@ git clone https://github.com/MoisesCarvajal/marketplace-ai.git
 cd marketplace-ai
 ```
 
-Create the Python environment and install dependencies:
+Set up the Python environment:
 
 ```bash
 uv sync
 ```
 
-Verify the environment:
+Verify the Python version:
 
 ```bash
 uv run python --version
@@ -103,7 +103,7 @@ uv run python --version
 
 Project dependencies are managed through `pyproject.toml` and `uv.lock`.
 
-Additional usage instructions will be added as new features are implemented.
+Additional dependencies will be added as needed.
 
 ## Documentation
 
