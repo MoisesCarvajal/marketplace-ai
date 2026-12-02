@@ -12,13 +12,7 @@ The roadmap may change as the project evolves.
 
 ### v0.1.0 — Image Quality Analyzer
 
-- Explore the initial data source.
-- Build a small and reproducible pilot dataset.
-- Generate controlled image-quality defects.
-- Implement initial computer vision techniques.
-- Evaluate and document the first experimental results.
-
-**Expected outcome:** A functional prototype for basic image-quality assessment.
+The prototype provides a single-image sharpness CLI, a reproducible ABO Gaussian blur pilot, and development and test results for three classical methods. [Blur evaluation](BLUR_EVALUATION.md)
 
 ### v0.2.0 — Dataset Engineering
 

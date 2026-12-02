@@ -27,7 +27,7 @@ Mercado Libre documents four category-dependent diagnostic checks: `white_backgr
 
 - Select 10 original ABO main product images from different categories.
 - Inspect the images and generate controlled blur levels.
-- Implement and evaluate a classical sharpness metric based on Laplacian variance.
+- Compare Variance of Laplacian, Tenengrad and Brenner gradient on controlled Gaussian blur. [Blur evaluation](../BLUR_EVALUATION.md)
 
 The original images are not assumed to be defect-free. This prototype tests the workflow; it does not establish a general quality threshold or production-level performance. Other criteria will be addressed in later releases.
 

@@ -1,0 +1,8 @@
+{
+  "default_method": "laplacian",
+  "thresholds": {
+    "laplacian": 8.416245674257967,
+    "tenengrad": 1582.7599476208422,
+    "brenner": 54.19810876241799
+  }
+}
