@@ -222,6 +222,10 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+# Internal development reports
+/.internal/
+ISSUE_*_DEVELOPMENT_REPORT.md
+
 # Datasets
 /data/**
 !/data/processed/

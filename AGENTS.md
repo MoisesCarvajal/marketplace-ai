@@ -43,5 +43,6 @@ The project follows a developer-led approach. AI tools are used to support resea
 
 - Review existing changes before editing files.
 - Keep datasets, model weights, credentials and temporary files outside Git.
+- Store internal development reports under `.internal/reports/`. Keep them local and untracked.
 - Do not overwrite uncommitted work.
 - Do not commit, push or modify remote resources without explicit approval.
