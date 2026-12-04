@@ -1,6 +1,10 @@
 # Marketplace AI
 
-Check whether a product photo looks blurry before using it in a listing. The CLI scores a local photo and flags it when the score falls below a pilot cutoff.
+Marketplace AI is a project for checking the quality of online marketplace listings before sellers publish them.
+
+**First available feature: product photo blur detection.** The local demo and command-line tool score a photo and flag possible blur.
+
+**What we plan to explore next:** other photo quality checks, such as exposure and compression, and whether the photos match the listing text. See the [roadmap](docs/ROADMAP.md).
 
 **[Try the local demo](#try-the-local-demo)** · [Read the benchmark](docs/BLUR_COMPARISON.md)
 
