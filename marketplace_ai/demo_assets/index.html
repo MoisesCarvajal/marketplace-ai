@@ -19,12 +19,23 @@
   <main class="shell">
     <section class="intro">
       <h1>Revisa tu publicación <span>antes de subirla</span></h1>
-      <p>Marketplace AI es una herramienta local para revisar las fotos y el texto de una publicación. Hoy puedes comprobar la nitidez de una foto de producto sin enviarla a internet.</p>
+      <p>Marketplace AI te ayuda a preparar una publicación para los requisitos de calidad de las tiendas en línea. Primero revisa los controles y luego usa la herramienta disponible. Hoy puedes comprobar la nitidez de una foto de producto sin enviarla a internet.</p>
     </section>
 
-    <div class="workspace">
+    <section class="checks" aria-labelledby="checks-title">
+      <h2 id="checks-title">1. Controles de la publicación</h2>
+      <p>Elige qué quieres revisar. Por ahora solo está disponible la nitidez.</p>
+      <ul class="checks-list">
+        <li><a class="check-card check-active" href="#nitidez" aria-current="true"><strong>Nitidez</strong><span>Disponible</span></a></li>
+        <li><div class="check-card"><strong>Exposición</strong><span>Previsto</span></div></li>
+        <li><div class="check-card"><strong>Compresión</strong><span>Previsto</span></div></li>
+        <li><div class="check-card"><strong>Coherencia entre foto y texto</strong><span>Previsto</span></div></li>
+      </ul>
+    </section>
+
+    <div class="workspace" id="nitidez" tabindex="-1">
       <section class="controls" aria-labelledby="input-title">
-        <h2 id="input-title">Revisar nitidez</h2>
+        <h2 id="input-title">2. Revisar nitidez</h2>
         <p class="file-hint" id="file-hint">JPEG, PNG o WebP · hasta 12 MiB y 16 MP</p>
         <label class="select">
           <input id="photo" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
@@ -62,16 +73,6 @@
         <p>El detector se evaluó con desenfoque simulado. Su rendimiento ante el desenfoque natural sigue pendiente de validación humana.</p>
       </div>
     </aside>
-    <section class="checks" aria-labelledby="checks-title">
-      <h2 id="checks-title">Controles de la publicación</h2>
-      <p>Por ahora solo está disponible la revisión de nitidez.</p>
-      <ul class="checks-list">
-        <li><a class="check-card check-active" href="#photo"><strong>Nitidez</strong><span>Disponible</span></a></li>
-        <li><div class="check-card"><strong>Exposición</strong><span>Previsto</span></div></li>
-        <li><div class="check-card"><strong>Compresión</strong><span>Previsto</span></div></li>
-        <li><div class="check-card"><strong>Coherencia entre foto y texto</strong><span>Previsto</span></div></li>
-      </ul>
-    </section>
   </main>
 </body>
 </html>

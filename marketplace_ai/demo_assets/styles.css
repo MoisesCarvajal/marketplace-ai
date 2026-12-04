@@ -16,8 +16,7 @@ body { margin: 0; min-height: 100vh; }
 p, h1, h2 { margin: 0; }
 
 .shell {
-  width: min(1120px, calc(100% - 64px));
-  margin-inline: auto;
+  margin-inline: clamp(16px, 3vw, 48px);
 }
 
 .site-header {
@@ -78,7 +77,6 @@ p, h1, h2 { margin: 0; }
 
 .intro { padding: 58px 0 28px; }
 .intro h1 {
-  max-width: 790px;
   font-size: clamp(2.15rem, 5.5vw, 3.7rem);
   font-weight: 750;
   line-height: 1.07;
@@ -253,9 +251,9 @@ p, h1, h2 { margin: 0; }
 .limitations h2 { font-size: .9rem; }
 .limitations p { font-size: .85rem; margin-top: 2px; }
 
-.intro p { max-width: 65ch; }
-#photo { scroll-margin-top: 20px; }
-.checks { padding-bottom: 40px; }
+#nitidez { scroll-margin-top: 20px; }
+#nitidez:focus-visible { outline: 3px solid #218d69; outline-offset: 4px; }
+.checks { margin-bottom: 28px; }
 .checks h2 { font-size: 1.35rem; }
 .checks > p { color: var(--muted); margin-top: 4px; }
 .checks-list {
@@ -282,10 +280,10 @@ p, h1, h2 { margin: 0; }
 .check-active:focus-visible { outline: 3px solid #218d69; outline-offset: 3px; }
 
 @media (max-width: 720px) {
-  .shell { width: calc(100% - 32px); }
   .masthead { min-height: 56px; }
   .intro { padding: 36px 0 20px; }
   .intro p { font-size: .95rem; }
+  .checks { margin-bottom: 20px; }
   .workspace {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "controls" "preview";
