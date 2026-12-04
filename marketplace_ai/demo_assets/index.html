@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Revisión de nitidez · Marketplace AI</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell masthead">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Marketplace AI</span>
+      <span class="privacy"><span aria-hidden="true"></span>Análisis local</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <h1>Revisa la <span>nitidez</span> de tu foto</h1>
+      <p>Comprueba si hay señales de desenfoque en una foto de producto.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="controls" aria-labelledby="input-title">
+        <h2 id="input-title">Foto de producto</h2>
+        <p class="file-hint" id="file-hint">JPEG, PNG o WebP · hasta 12 MiB y 16 MP</p>
+        <label class="select">
+          <input id="photo" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                 aria-describedby="file-hint">
+          <span class="plus" aria-hidden="true"></span>
+          <span>Seleccionar foto</span>
+        </label>
+        <div class="feedback" aria-live="polite" aria-atomic="true">
+          <p id="file-name" class="file-name" hidden></p>
+          <p id="status" class="status">Tu foto se analiza en este dispositivo.</p>
+          <div id="result" class="result" hidden>
+            <p id="verdict" class="verdict"></p>
+            <div class="measurement">
+              <p class="metric">Varianza del Laplaciano</p>
+              <p id="score" class="score"></p>
+              <p class="threshold">Umbral <span id="threshold"></span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="preview" aria-label="Vista previa">
+        <div id="placeholder" class="placeholder">
+          <div class="focus-mark" aria-hidden="true"><span></span></div>
+          <p>Aquí verás tu foto</p>
+        </div>
+        <img id="preview-image" alt="Vista previa de la foto seleccionada" hidden>
+      </section>
+    </div>
+
+    <aside class="limitations" aria-labelledby="limitations-title">
+      <span class="info-mark" aria-hidden="true">i</span>
+      <div>
+        <h2 id="limitations-title">Cómo interpretar el resultado</h2>
+        <p>El detector se evaluó con desenfoque simulado. Su rendimiento ante el desenfoque natural sigue pendiente de validación humana.</p>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

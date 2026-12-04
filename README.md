@@ -2,6 +2,34 @@
 
 Check whether a product photo looks blurry before using it in a listing. The CLI scores a local photo and flags it when the score falls below a pilot cutoff.
 
+**[Try the local demo](#try-the-local-demo)** · [Read the benchmark](docs/BLUR_COMPARISON.md)
+
+## Try the local demo
+
+![Marketplace AI demo showing a synthetic control and its sharpness result](docs/figures/blur-demo-preview.png)
+
+*Demo preview with a synthetic control. Your photos are scored locally.*
+
+Run from the project root and open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Select a JPEG, PNG or WebP and the page will show a preview, the decision and the sharpness score. Close the server with Ctrl+C. Use `--port 8001` and the corresponding URL if port 8000 is busy.
+
+```bash
+uv sync --locked
+uv run --locked python -m marketplace_ai.demo
+```
+
+The browser sends the photo only over loopback to the Python process, which decodes and scores it in memory. The demo keeps no photo files and uses no external API or telemetry. Files up to 12 MiB and 16 megapixels are supported.
+
+The score is native-resolution variance of Laplacian, in squared grayscale intensity units. The Python backend uses the benchmark's EXIF orientation, white background for transparency and 8-bit grayscale conversion. It flags `score <= 34.78266840648346`, the frozen validation cutoff from the [step 2 comparison](docs/BLUR_COMPARISON.md). The decision uses the full-precision score and the display rounds it. The result describes a possible warning calibrated on simulated Gaussian blur. Accuracy on natural blur awaits human validation.
+
+Generate three synthetic controls locally with the command below. Select `sharp.png` and expect **No se detectó desenfoque**. Select `blurred.png` and expect **Posible desenfoque**. Then select `invalid.jpg` and check that the page shows an error and clears the preceding preview and score. Try the same sequence at a narrow browser width.
+
+```bash
+uv run --locked python -m scripts.demo_controls
+uv run --locked python -m unittest discover -s tests -v
+```
+
+The generator writes its drawn control, a 4 px Gaussian blur variant and an invalid file to the ignored directory `.cache/demo-controls`.
+
 ## Score a photo
 
 With Python 3.12 and [uv](https://docs.astral.sh/uv/) installed, clone the repository and replace the example path with your own photo.
