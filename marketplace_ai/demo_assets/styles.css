@@ -19,6 +19,10 @@ p, h1, h2 { margin: 0; }
   margin-inline: clamp(16px, 3vw, 48px);
 }
 
+.header-tools { display: flex; flex-wrap: wrap; justify-content: end; align-items: center; gap: 8px 16px; }
+#language { color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; font: inherit; padding: 5px; max-width: 100%; }
+.intro h1 .title-lead { color: var(--ink); }
+
 .site-header {
   background: #fbfdfb;
   border-bottom: 1px solid var(--line);
@@ -68,7 +72,7 @@ p, h1, h2 { margin: 0; }
   white-space: nowrap;
 }
 
-.privacy span {
+.privacy > span[aria-hidden] {
   width: 7px;
   height: 7px;
   border-radius: 50%;

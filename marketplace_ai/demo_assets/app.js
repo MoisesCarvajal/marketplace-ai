@@ -7,13 +7,67 @@ const result = document.querySelector("#result");
 const verdict = document.querySelector("#verdict");
 const score = document.querySelector("#score");
 const threshold = document.querySelector("#threshold");
-const number = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 6 });
+
+const languagePicker = document.querySelector("#language");
+const labels = [...document.querySelectorAll("[data-en]")].map(
+  (element) => ({ element, es: element.textContent, en: element.dataset.en }),
+);
+const messages = {
+  "Tu foto se analiza en este dispositivo.": "Your photo is analyzed on this device.",
+  "Analizando la foto…": "Analyzing your photo…",
+  "El archivo está vacío.": "The file is empty.",
+  "La foto supera los 12 MiB.": "The photo exceeds 12 MiB.",
+  "La foto supera los 16 megapíxeles.": "The photo exceeds 16 megapixels.",
+  "La foto debe medir al menos 3 × 3 píxeles.": "The photo must be at least 3 × 3 pixels.",
+  "Abre la demo desde su dirección local.": "Open the demo at its local address.",
+  "Página no disponible.": "Page not found.",
+  "Selecciona una foto desde la página.": "Select a photo from the page.",
+  "El archivo está vacío o incompleto.": "The file is empty or incomplete.",
+  "No se pudo abrir la foto. Usa un JPEG, PNG o WebP válido.": "Could not open the photo. Use a valid JPEG, PNG, or WebP.",
+  "No se pudo analizar la foto. Comprueba que la demo local esté activa.": "Could not analyze the photo. Check that the local demo is running.",
+  "Posible desenfoque": "Possible blur",
+  "No se detectó desenfoque": "No blur detected",
+};
+let language = "es";
+let statusMessage = status.textContent;
+let currentResult;
+
+function translate(message) {
+  return language === "en" && message ? (messages[message] ?? "Could not analyze the photo.") : message;
+}
+
+function setStatus(message) {
+  statusMessage = message;
+  status.textContent = translate(message);
+}
+
+function renderResult() {
+  if (!currentResult) return;
+  const number = new Intl.NumberFormat(language === "en" ? "en-US" : "es-CO", { maximumFractionDigits: 6 });
+  verdict.textContent = translate(currentResult.possible_blur ? "Posible desenfoque" : "No se detectó desenfoque");
+  score.textContent = number.format(currentResult.score);
+  threshold.textContent = number.format(currentResult.threshold);
+}
+
+function setLanguage() {
+  language = languagePicker.value;
+  document.documentElement.lang = language;
+  document.title = language === "en" ? "Listing quality | Marketplace AI" : "Análisis de publicaciones | Marketplace AI";
+  for (const label of labels) label.element.textContent = label[language];
+  languagePicker.setAttribute("aria-label", language === "en" ? "Language" : "Idioma");
+  placeholder.parentElement.setAttribute("aria-label", language === "en" ? "Preview" : "Vista previa");
+  preview.alt = language === "en" ? "Preview of the selected photo" : "Vista previa de la foto seleccionada";
+  setStatus(statusMessage);
+  renderResult();
+}
+
+languagePicker.addEventListener("change", setLanguage);
 
 let pending;
 let previewUrl;
 
 function showError(message) {
-  status.textContent = message;
+  setStatus(message);
   status.classList.add("is-error");
 }
 
@@ -28,13 +82,14 @@ function resetSelection() {
   placeholder.hidden = false;
   fileName.hidden = true;
   fileName.textContent = "";
+  currentResult = undefined;
   result.hidden = true;
   result.classList.remove("is-blurry");
   verdict.textContent = "";
   score.textContent = "";
   threshold.textContent = "";
   status.classList.remove("is-error");
-  status.textContent = "Tu foto se analiza en este dispositivo.";
+  setStatus("Tu foto se analiza en este dispositivo.");
 }
 
 photo.addEventListener("change", async () => {
@@ -56,7 +111,7 @@ photo.addEventListener("change", async () => {
 
   const request = new AbortController();
   pending = request;
-  status.textContent = "Analizando la foto…";
+  setStatus("Analizando la foto…");
   try {
     const response = await fetch("/analyze", {
       method: "POST",
@@ -76,11 +131,10 @@ photo.addEventListener("change", async () => {
     preview.src = previewUrl;
     preview.hidden = false;
     placeholder.hidden = true;
-    verdict.textContent = payload.possible_blur ? "Posible desenfoque" : "No se detectó desenfoque";
-    score.textContent = number.format(payload.score);
-    threshold.textContent = number.format(payload.threshold);
+    currentResult = payload;
+    renderResult();
     result.classList.toggle("is-blurry", payload.possible_blur);
-    status.textContent = "";
+    setStatus("");
     result.hidden = false;
   } catch {
     if (!request.signal.aborted) showError("No se pudo analizar la foto. Comprueba que la demo local esté activa.");

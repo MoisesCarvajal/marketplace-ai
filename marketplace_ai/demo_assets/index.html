@@ -12,26 +12,32 @@
   <header class="site-header">
     <div class="shell masthead">
       <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Marketplace AI</span>
-      <span class="privacy"><span aria-hidden="true"></span>Análisis local</span>
+      <div class="header-tools">
+        <span class="privacy"><span aria-hidden="true"></span><span class="privacy-label" data-en="Local analysis">Análisis local</span></span>
+        <select id="language" aria-label="Idioma">
+          <option value="es" lang="es">Español</option>
+          <option value="en" lang="en">English</option>
+        </select>
+      </div>
     </div>
   </header>
 
   <main class="shell">
     <section class="intro">
-      <h1>Revisa tu publicación <span>antes de subirla</span></h1>
-      <p>Los requisitos de calidad de una publicación varían según la tienda en línea: algunas plataformas piden más controles que otras. Marketplace AI te ayuda a revisar una foto de producto antes de publicarla, sin enviarla a internet.</p>
+      <h1><span class="title-lead" data-en="Check your listing">Revisa tu publicación</span> <span data-en="before you publish">antes de subirla</span></h1>
+      <p data-en="Listing quality requirements vary by marketplace. Some platforms require more checks than others. Marketplace AI helps you review a product photo before publishing without sending it over the internet.">Los requisitos de calidad de una publicación varían según la tienda en línea: algunas plataformas piden más controles que otras. Marketplace AI te ayuda a revisar una foto de producto antes de publicarla, sin enviarla a internet.</p>
     </section>
 
     <div class="workspace">
       <section class="controls" aria-labelledby="input-title">
-        <h2 id="input-title">Sube aquí tu imagen</h2>
-        <p class="analysis-hint">Selecciona una sola foto y revisa debajo el resultado de cada función habilitada.</p>
-        <p class="file-hint" id="file-hint">JPEG, PNG o WebP · hasta 12 MiB y 16 MP</p>
+        <h2 id="input-title" data-en="Upload your photo">Sube aquí tu imagen</h2>
+        <p class="analysis-hint" data-en="Select one photo and see the results for each enabled check below.">Selecciona una sola foto y revisa debajo el resultado de cada función habilitada.</p>
+        <p class="file-hint" id="file-hint" data-en="JPEG, PNG, or WebP · up to 12 MiB and 16 MP">JPEG, PNG o WebP · hasta 12 MiB y 16 MP</p>
         <label class="select">
           <input id="photo" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
                  aria-describedby="file-hint">
           <span class="plus" aria-hidden="true"></span>
-          <span>Seleccionar foto</span>
+          <span data-en="Choose photo">Seleccionar foto</span>
         </label>
         <div class="feedback" aria-live="polite" aria-atomic="true">
           <p id="file-name" class="file-name" hidden></p>
@@ -42,41 +48,41 @@
       <section class="preview" aria-label="Vista previa">
         <div id="placeholder" class="placeholder">
           <div class="focus-mark" aria-hidden="true"><span></span></div>
-          <p>Aquí verás tu foto</p>
+          <p data-en="Your photo will appear here">Aquí verás tu foto</p>
         </div>
         <img id="preview-image" alt="Vista previa de la foto seleccionada" hidden>
       </section>
     </div>
 
     <section class="checks" aria-labelledby="checks-title">
-      <h2 id="checks-title">Resultados del análisis</h2>
-      <p>Consulta los puntajes disponibles. Las funciones deshabilitadas no generan resultados.</p>
+      <h2 id="checks-title" data-en="Analysis results">Resultados del análisis</h2>
+      <p data-en="See the available scores. Disabled checks do not return results.">Consulta los puntajes disponibles. Las funciones deshabilitadas no generan resultados.</p>
       <ul class="checks-list">
         <li class="check-card check-active">
-          <h3>Nitidez</h3>
-          <span>Habilitada</span>
+          <h3 data-en="Sharpness">Nitidez</h3>
+          <span data-en="Enabled">Habilitada</span>
           <div aria-live="polite" aria-atomic="true">
           <div id="result" class="result" hidden>
             <p id="verdict" class="verdict"></p>
             <div class="measurement">
-              <p class="metric">Varianza del Laplaciano</p>
+              <p class="metric" data-en="Variance of Laplacian">Varianza del Laplaciano</p>
               <p id="score" class="score"></p>
-              <p class="threshold">Umbral <span id="threshold"></span></p>
+              <p class="threshold"><span data-en="Threshold">Umbral</span> <span id="threshold"></span></p>
             </div>
           </div>
           </div>
         </li>
-        <li class="check-card"><h3>Exposición</h3><span>Deshabilitada</span></li>
-        <li class="check-card"><h3>Compresión</h3><span>Deshabilitada</span></li>
-        <li class="check-card"><h3>Coherencia entre foto y texto</h3><span>Deshabilitada</span></li>
+        <li class="check-card"><h3 data-en="Exposure">Exposición</h3><span data-en="Disabled">Deshabilitada</span></li>
+        <li class="check-card"><h3 data-en="Compression">Compresión</h3><span data-en="Disabled">Deshabilitada</span></li>
+        <li class="check-card"><h3 data-en="Photo and text consistency">Coherencia entre foto y texto</h3><span data-en="Disabled">Deshabilitada</span></li>
       </ul>
     </section>
 
     <aside class="limitations" aria-labelledby="limitations-title">
       <span class="info-mark" aria-hidden="true">i</span>
       <div>
-        <h2 id="limitations-title">Cómo interpretar el resultado</h2>
-        <p>El detector se evaluó con desenfoque simulado. Su rendimiento ante el desenfoque natural sigue pendiente de validación humana.</p>
+        <h2 id="limitations-title" data-en="How to interpret the result">Cómo interpretar el resultado</h2>
+        <p data-en="The detector was evaluated on simulated blur. Performance on natural blur still needs human validation.">El detector se evaluó con desenfoque simulado. Su rendimiento ante el desenfoque natural sigue pendiente de validación humana.</p>
       </div>
     </aside>
   </main>
