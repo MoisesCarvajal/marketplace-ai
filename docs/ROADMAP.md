@@ -14,6 +14,8 @@ The dataset CLI prepares and validates a versioned ABO dataset. The local build 
 2. Report synthetic blur and human-labelled natural blur separately. Include failure cases and runtime in the comparison.
 3. Put the selected method behind a small photo upload demo. Publish the comparison and demo as one portfolio milestone and record individual experiments in the evaluation notes.
 
+The [held-out comparison](BLUR_COMPARISON.md) covers synthetic blur. Natural-blur evaluation awaits human review.
+
 ## Later
 
 Explore image–text consistency and recommendations through multimodal models and agents.
