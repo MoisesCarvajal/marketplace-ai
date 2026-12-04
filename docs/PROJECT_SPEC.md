@@ -1,5 +1,7 @@
 # Marketplace AI — Project Specification
 
+The implemented scope is the published v0.1.0 blur baseline and the local v0.2.0 dataset engineering candidate. The [roadmap](ROADMAP.md) defines the next milestone. The broader product-listing ideas below describe possible later work.
+
 ## 1. Project overview
 
 Marketplace AI is an independent AI engineering project focused on evaluating and improving the quality of product listings in e-commerce platforms.
@@ -89,16 +91,12 @@ The system will be designed to separate general image-quality assessment from ma
 
 ### 5.1 Data acquisition
 
-The dataset will be collected progressively to control storage and computational requirements.
+The project downloads selected source objects to control storage and computational requirements.
 
-| Stage | Target number of original images |
+| Stage | Original images |
 |---|---:|
-| Initial access test | 5–10 |
-| Pilot dataset | 100–200 |
-| Initial benchmark | 1,000 |
-| Extended dataset | 5,000–10,000 |
-
-These numbers are initial targets and may change after data exploration.
+| [v0.1.0 blur pilot](BLUR_EVALUATION.md) | 10 |
+| [v0.2.0 local dataset build](DATASET_V020.md) | 120 |
 
 The original images should be downloaded selectively rather than downloading the complete dataset.
 
@@ -307,9 +305,9 @@ Marketplace AI is an independent project and is not affiliated with Amazon or Me
 | Compare techniques before combining them | Defined |
 | Use an incremental development approach | Defined |
 | Build a derived image-quality dataset | Defined |
-| Use ABO as the initial data source | Pending access validation |
-| Select initial product categories | Pending |
-| Define final dataset composition | Pending |
+| Use ABO as the initial data source | Used in both builds |
+| Select initial product categories | 12 product types in the v0.2.0 configuration |
+| Define the dataset composition for v0.2.0 | 120 originals, 1,560 synthetic variants |
 | Select machine learning and deep learning models | Pending |
 | Define the final hybrid architecture | Pending |
 

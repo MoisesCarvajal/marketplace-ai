@@ -1,62 +1,61 @@
 # Marketplace AI
 
-**v0.1.0 — Image Quality Analyzer**
+Check whether a product photo looks blurry before using it in a listing. The CLI scores a local photo and flags it when the score falls below a pilot cutoff.
 
-Marketplace AI measures sharpness in product images. The first prototype analyses one local image with Variance of Laplacian, Tenengrad or Brenner gradient. The project roadmap covers additional image and listing quality checks.
+## Score a photo
 
-## Install
-
-Use Python 3.12, Git and [uv](https://docs.astral.sh/uv/).
+With Python 3.12 and [uv](https://docs.astral.sh/uv/) installed, clone the repository and replace the example path with your own photo.
 
 ```bash
 git clone https://github.com/MoisesCarvajal/marketplace-ai.git
 cd marketplace-ai
 uv sync --locked
-```
-
-## Analyse an image
-
-Run these commands from the repository root. Use an existing image path.
-
-```bash
 uv run --locked python -m marketplace_ai "path/to/product.jpg"
-uv run --locked python -m marketplace_ai "path/to/product.jpg" --all
-uv run --locked python -m marketplace_ai "path/to/product.jpg" --method brenner
 ```
 
-The CLI reports image dimensions, a sharpness score, and whether the score falls below the pilot cutoff. Variance of Laplacian is the default. Here is the output for an unmodified ABO pilot image.
+The default score is Variance of Laplacian. Add `--all` to also see Tenengrad and Brenner gradient, or use `--method brenner` to run Brenner alone.
 
-```text
-data/raw/AmazonBerkeleyObjects/images/original/cb/cbffcc36.jpg (1500 x 1500 px)
-laplacian: 403.9828 (cutoff 8.4162) - above pilot blur threshold
-Cutoffs were calibrated on synthetic Gaussian blur in the ABO pilot.
-```
+In the published pilot, a held-out personal care photo (`71lR9kq8MmL`, 1500 × 1500 px) scored **403.9828**. Its 6 px Gaussian blur variant scored **0.8011** and returned `possible blur` against the same cutoff of **8.4162**.
 
-## Pilot results
+![Matching detail crops from the original ABO photo and its synthetic Gaussian blur variant](docs/figures/gaussian-blur-example.webp)
 
-The experiment used 10 [Amazon Berkeley Objects](https://amazon-berkeley-objects.s3.amazonaws.com/index.html) originals and 50 Gaussian blur variants. Seven source groups were used for development and three for testing. The default was selected by grouped development validation before testing.
+Photo by Amazon.com / [Amazon Berkeley Objects](https://amazon-berkeley-objects.s3.amazonaws.com/index.html), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Source image](https://amazon-berkeley-objects.s3.us-east-1.amazonaws.com/images/original/cb/cbffcc36.jpg). Both panels use the same 760 × 490 px crop, resized to 380 × 245 px. The right panel applies synthetic Gaussian blur at a 6 px radius before cropping.
 
-| Method | Development validation balanced accuracy | Held-out balanced accuracy | Held-out blur variants flagged |
-| --- | ---: | ---: | ---: |
-| Variance of Laplacian | 88.6% | 96.7% | 14/15 |
-| Tenengrad | 81.4% | 96.7% | 14/15 |
-| Brenner gradient | 81.4% | 100% | 15/15 |
-
-All three methods left the three unmodified test originals unflagged. The 18 test files represent only three independent sources. Scores depend on image content and resolution, and the cutoffs were calibrated for synthetic Gaussian blur. They do not establish production performance or marketplace compliance.
-
-## Reproduce and test
-
-Run notebooks 02–04 with the project kernel to create the pilot inputs, then run the benchmark and the unit tests from the repository root. The CLI can analyse your own images without the ABO files.
+To rerun this example after preparing the pilot, use the original and variant paths below.
 
 ```bash
-uv run --locked python -m scripts.evaluate_blur
+uv run --locked python -m marketplace_ai data/raw/AmazonBerkeleyObjects/images/original/cb/cbffcc36.jpg
+uv run --locked python -m marketplace_ai data/processed/abo_controlled_defects/images/71lR9kq8MmL_gaussian_l03.png
+```
+
+## Results and reproducibility
+
+### v0.1.0 · Published classical blur pilot
+
+The pilot has **10 ABO originals and 50 Gaussian blur variants**. The default method led grouped development validation and flagged 14 of 15 blurred test files. The test files came from three source photos. These cutoffs describe performance on synthetic Gaussian blur in a small pilot. Natural blur, texture and resolution can change how a photo scores. [Published release](https://github.com/MoisesCarvajal/marketplace-ai/releases/tag/v0.1.0) · [Evaluation, plots and reproduction commands](docs/BLUR_EVALUATION.md)
+
+### v0.2.0 · Local dataset engineering candidate
+
+The verified local build contains **120 ABO originals across 12 product types** and **1,560 synthetic variants**. The 84/18/18 original split keeps each product and its variants together, including connected exact duplicates. Human review of natural defects is pending for all 36 sampled originals. [Dataset guide and build commands](docs/DATASET_V020.md) · [Annotation guide](docs/IMAGE_ANNOTATION_GUIDE.md)
+
+### Notebook walkthrough
+
+| Step | Notebook | What to look for |
+| --- | --- | --- |
+| 1 | [ABO metadata](notebooks/01_abo_data_exploration.ipynb) | Repeated product IDs, shared images and how the index supports selective downloads |
+| 2 | [Pilot acquisition](notebooks/02_abo_image_acquisition.ipynb) | The ten selected sources and their original object paths |
+| 3 | [Pilot originals](notebooks/03_abo_pilot_dataset.ipynb) | Contact sheet, dimensions and AI-assisted observations |
+| 4 | [Gaussian blur pilot](notebooks/04_generate_controlled_defects.ipynb) | The same regions across five radii and the grouped split |
+| 5 | [Dataset engineering](notebooks/05_abo_dataset_engineering.ipynb) | Actual split counts, an example product group and human-review status |
+
+The notebooks read local outputs. Use the linked guides to prepare the relevant inputs first, then open the notebooks with the project's `.venv` kernel. The CLI works with an independent local photo.
+
+```bash
 uv run --locked python -m unittest discover -s tests -v
 ```
 
-- [Acquisition notebook](notebooks/02_abo_image_acquisition.ipynb), [pilot notebook](notebooks/03_abo_pilot_dataset.ipynb) and [Gaussian blur generation notebook](notebooks/04_generate_controlled_defects.ipynb)
-- [Evaluation details, plots and limitations](docs/BLUR_EVALUATION.md)
-- [Project specification](docs/PROJECT_SPEC.md) and [development roadmap](docs/ROADMAP.md)
+## Project and credits
 
-## Licence
+Marketplace AI is independent. The [Mercado Libre photo guidelines](docs/guidelines/MERCADO_LIBRE.md) provide seller context. See the [roadmap](docs/ROADMAP.md) for the next portfolio milestone.
 
-The code is licensed under the [MIT License](LICENSE). ABO source images are credited to Amazon.com under CC BY 4.0. Marketplace AI is an independent project. [ABO dataset and credits](https://amazon-berkeley-objects.s3.amazonaws.com/index.html)
+Code is licensed under the [MIT License](LICENSE). Amazon Berkeley Objects source photos are credited to Amazon.com under CC BY 4.0. [ABO dataset and credits](https://amazon-berkeley-objects.s3.amazonaws.com/index.html)

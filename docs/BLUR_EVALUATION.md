@@ -48,14 +48,15 @@ The pilot has 10 independent sources and one example per product type. The test 
 
 ## Reproduce the benchmark
 
-From the repository root, use the project's locked environment and the existing acquisition and blur manifests. A fresh checkout can produce them by running the [acquisition notebook](../notebooks/02_abo_image_acquisition.ipynb), [pilot notebook](../notebooks/03_abo_pilot_dataset.ipynb) and [blur generation notebook](../notebooks/04_generate_controlled_defects.ipynb).
+Run from the repository root. With the original pilot manifests and images in place, run the evaluator directly. In a fresh checkout, [fetch the ABO metadata](DATASET_V020.md#fetch-abo-metadata) before preparing the pilot. The preparation command replays the seed-42 selection and downloads only the ten selected source objects. Add `--offline` when those originals are already available locally.
 
 ```bash
 uv sync --locked
+uv run --locked python -m scripts.prepare_blur_pilot
 uv run --locked python -m scripts.evaluate_blur
 uv run --locked python -m unittest discover -s tests -v
 ```
 
-The evaluator writes group assignments, scores, error rows, severity summaries, the resize probe, evaluation plots and the recalculated calibration to `data/processed/blur_evaluation/`. Scoring timings vary across runs. The CLI uses the checked-in pilot calibration and can analyse an independent local image without the dataset.
+The evaluator writes group assignments, scores, error rows, severity summaries, the resize probe, evaluation plots and the recalculated calibration to `data/processed/blur_evaluation/`. Use `--output` to write a separate run. Scoring timings vary across runs. The CLI uses the checked-in pilot calibration and can analyse an independent local image without the dataset. [Acquisition walkthrough](../notebooks/02_abo_image_acquisition.ipynb) · [Originals and AI-assisted observations](../notebooks/03_abo_pilot_dataset.ipynb) · [Blur comparisons](../notebooks/04_generate_controlled_defects.ipynb)
 
 The original images are credited to Amazon.com under CC BY 4.0. [ABO dataset and credits](https://amazon-berkeley-objects.s3.amazonaws.com/index.html)

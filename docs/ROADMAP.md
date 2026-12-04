@@ -1,107 +1,19 @@
-# Marketplace AI — Development Roadmap
+# Marketplace AI roadmap
 
-## Development approach
+## v0.1.0 · Published
 
-Marketplace AI follows an incremental development approach. Each release introduces new capabilities, experiments or improvements.
+A single-photo CLI with Variance of Laplacian, Tenengrad and Brenner gradient. The 10-source Gaussian blur pilot establishes a classical baseline with grouped development and test splits. [Release](https://github.com/MoisesCarvajal/marketplace-ai/releases/tag/v0.1.0) · [Evaluation](BLUR_EVALUATION.md)
 
-Development starts with simple techniques and gradually explores more advanced methods. Technical decisions are based on experimental results, available resources and project requirements.
+## v0.2.0 · Local release candidate
 
-The roadmap may change as the project evolves.
+The dataset CLI prepares and validates a versioned ABO dataset. The local build has 120 originals and 1,560 variants in product-grouped train, validation and test splits. All 36 sampled originals are pending human review. [Dataset guide](DATASET_V020.md)
 
-## Planned releases
+## Next · Blur comparison and upload demo
 
-### v0.1.0 — Image Quality Analyzer
+1. Compare Laplacian, Tenengrad and Brenner with one pretrained blur CNN without fine-tuning. Use the same held-out product photos for all four methods and keep method and cutoff selection on development data.
+2. Report synthetic blur and human-labelled natural blur separately. Include failure cases and runtime in the comparison.
+3. Put the selected method behind a small photo upload demo. Publish the comparison and demo as one portfolio milestone and record individual experiments in the evaluation notes.
 
-The prototype provides a single-image sharpness CLI, a reproducible ABO Gaussian blur pilot, and development and test results for three classical methods. [Blur evaluation](BLUR_EVALUATION.md)
+## Later
 
-### v0.2.0 — Dataset Engineering
-
-- Develop a reproducible data acquisition pipeline.
-- Expand the dataset.
-- Implement additional image transformations.
-- Define quality labels and manual annotations.
-- Create training, validation and test sets.
-- Document the dataset structure and limitations.
-
-**Expected outcome:** A structured dataset for reproducible experiments.
-
-### v0.3.0 — Machine Learning Benchmark
-
-- Extract relevant image features.
-- Explore traditional machine learning models.
-- Compare trained models with classical computer vision techniques.
-- Evaluate detection performance and computational requirements.
-
-**Expected outcome:** An experimental comparison of classical and machine learning approaches.
-
-### v0.4.0 — Deep Learning
-
-- Explore pretrained computer vision models.
-- Evaluate transfer learning and fine-tuning.
-- Compare deep learning with previous methods.
-- Analyse model performance, robustness and limitations.
-
-**Expected outcome:** A comparative evaluation of deep learning techniques for image-quality assessment.
-
-### v0.5.0 — Multimodal AI
-
-- Explore models that process images and text.
-- Evaluate image-title consistency.
-- Investigate contextual image-quality assessment.
-- Compare multimodal models with previous approaches.
-
-**Expected outcome:** An evaluation system that considers both visual and textual product information.
-
-### v0.6.0 — Hybrid AI Engine
-
-- Analyse the results of previous experiments.
-- Select suitable techniques for each detection task.
-- Combine different methods into a single evaluation pipeline.
-- Evaluate the balance between detection performance, processing time and cost.
-
-**Expected outcome:** An integrated evaluation engine supported by experimental results.
-
-### v0.7.0 — Agentic Recommendations
-
-- Build a knowledge base using marketplace guidelines.
-- Explore Retrieval-Augmented Generation (RAG).
-- Integrate specialised evaluation tools.
-- Generate recommendations based on detected problems.
-- Compare agentic workflows with simpler recommendation methods.
-
-**Expected outcome:** A recommendation system that provides useful suggestions supported by evaluation results and marketplace guidelines.
-
-### v1.0.0 — Integrated Application
-
-- Integrate the evaluation and recommendation systems.
-- Develop an API and a user interface.
-- Improve testing, reproducibility and documentation.
-- Evaluate deployment options.
-- Publish a functional application.
-
-**Expected outcome:** An end-to-end system for product listing quality assessment and recommendations.
-
-## Future improvements
-
-After the initial releases, the project may explore:
-
-- Integration of additional datasets.
-- Support for guidelines from different marketplaces.
-- Automatic image enhancement.
-- Multimodal product search.
-- Duplicate product detection.
-- Catalogue moderation.
-- Batch image processing.
-- Model optimisation and monitoring.
-- Scalable deployment.
-- Marketplace analytics.
-
-Future improvements will be selected based on their relevance and technical value.
-
-## Development tracking
-
-Individual tasks, experiments, issues and improvements are managed through GitHub Issues and GitHub Projects.
-
-Completed releases and major changes will be documented through GitHub Releases.
-
-For detailed technical information, see [PROJECT_SPEC.md](PROJECT_SPEC.md).
+Explore image–text consistency and recommendations through multimodal models and agents.
