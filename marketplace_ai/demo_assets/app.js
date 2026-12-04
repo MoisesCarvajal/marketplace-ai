@@ -8,6 +8,13 @@ const verdict = document.querySelector("#verdict");
 const score = document.querySelector("#score");
 const threshold = document.querySelector("#threshold");
 
+const exposureResult = document.querySelector("#exposure-result");
+const exposureVerdict = document.querySelector("#exposure-verdict");
+const exposureScore = document.querySelector("#exposure-score");
+
+const overallResult = document.querySelector("#overall-result");
+const overallVerdict = document.querySelector("#overall-verdict");
+
 const languagePicker = document.querySelector("#language");
 const labels = [...document.querySelectorAll("[data-en]")].map(
   (element) => ({ element, es: element.textContent, en: element.dataset.en }),
@@ -25,6 +32,11 @@ const messages = {
   "El archivo está vacío o incompleto.": "The file is empty or incomplete.",
   "No se pudo abrir la foto. Usa un JPEG, PNG o WebP válido.": "Could not open the photo. Use a valid JPEG, PNG, or WebP.",
   "No se pudo analizar la foto. Comprueba que la demo local esté activa.": "Could not analyze the photo. Check that the local demo is running.",
+  "Pasa los controles de la demo": "Passes the demo checks",
+  "No pasa los controles de la demo": "Does not pass the demo checks",
+  "Posible subexposición": "Possible underexposure",
+  "Posible sobreexposición": "Possible overexposure",
+  "Sin alerta de exposición": "No exposure warning",
   "Posible desenfoque": "Possible blur",
   "No se detectó desenfoque": "No blur detected",
 };
@@ -43,10 +55,21 @@ function setStatus(message) {
 
 function renderResult() {
   if (!currentResult) return;
-  const number = new Intl.NumberFormat(language === "en" ? "en-US" : "es-CO", { maximumFractionDigits: 6 });
+  const number = new Intl.NumberFormat(language === "en" ? "en-US" : "es-CO", { maximumFractionDigits: 3 });
   verdict.textContent = translate(currentResult.possible_blur ? "Posible desenfoque" : "No se detectó desenfoque");
   score.textContent = number.format(currentResult.score);
   threshold.textContent = number.format(currentResult.threshold);
+  const exposure = currentResult.exposure;
+  exposureVerdict.textContent = translate({
+    underexposed: "Posible subexposición",
+    overexposed: "Posible sobreexposición",
+    no_warning: "Sin alerta de exposición",
+  }[exposure.verdict]);
+  exposureScore.textContent = number.format(exposure.score);
+  exposureResult.classList.toggle("is-blurry", exposure.verdict !== "no_warning");
+  const passes = !currentResult.possible_blur && exposure.verdict === "no_warning";
+  overallVerdict.textContent = translate(passes ? "Pasa los controles de la demo" : "No pasa los controles de la demo");
+  overallResult.classList.toggle("has-warning", !passes);
 }
 
 function setLanguage() {
@@ -84,6 +107,13 @@ function resetSelection() {
   fileName.textContent = "";
   currentResult = undefined;
   result.hidden = true;
+  exposureResult.hidden = true;
+  overallResult.hidden = true;
+  overallResult.classList.remove("has-warning");
+  overallVerdict.textContent = "";
+  exposureResult.classList.remove("is-blurry");
+  exposureVerdict.textContent = "";
+  exposureScore.textContent = "";
   result.classList.remove("is-blurry");
   verdict.textContent = "";
   score.textContent = "";
@@ -136,6 +166,8 @@ photo.addEventListener("change", async () => {
     result.classList.toggle("is-blurry", payload.possible_blur);
     setStatus("");
     result.hidden = false;
+    exposureResult.hidden = false;
+    overallResult.hidden = false;
   } catch {
     if (!request.signal.aborted) showError("No se pudo analizar la foto. Comprueba que la demo local esté activa.");
   } finally {

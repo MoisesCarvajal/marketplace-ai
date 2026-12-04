@@ -283,6 +283,19 @@ p, h1, h2 { margin: 0; }
 .check-active .result { margin-top: 8px; background: #fff; }
 .check-active .result.is-blurry { background: #fff6e8; }
 
+.overall-result {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #e7f4eb;
+  color: var(--green);
+}
+.overall-result.has-warning { background: #fff6e8; color: #754014; }
+.overall-result h2 { font-size: 1rem; }
+.overall-result .verdict { margin: 5px 0; font-size: 1.13rem; }
+.overall-result p:last-child { color: var(--muted); font-size: .85rem; }
+
 @media (max-width: 720px) {
   .masthead { min-height: 56px; }
   .intro { padding: 36px 0 20px; }

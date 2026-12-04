@@ -2,9 +2,9 @@
 
 Marketplace AI is a project for checking the quality of online marketplace listings before sellers publish them.
 
-**First available feature: product photo blur detection.** The local demo and command-line tool score a photo and flag possible blur.
+**Available checks: sharpness and experimental exposure.** The local demo analyzes both from one photo. The command-line tool checks sharpness.
 
-**What we plan to explore next:** other photo quality checks, such as exposure and compression, and whether the photos match the listing text. See the [roadmap](docs/ROADMAP.md).
+**What we plan to explore next:** other photo quality checks, such as compression, and whether the photos match the listing text. See the [roadmap](docs/ROADMAP.md).
 
 **[Try the local demo](#try-the-local-demo)** · [Read the benchmark](docs/BLUR_COMPARISON.md)
 
@@ -12,9 +12,9 @@ Marketplace AI is a project for checking the quality of online marketplace listi
 
 ![Marketplace AI demo showing a synthetic control and its sharpness result](docs/figures/blur-demo-preview.png)
 
-*Demo preview with a synthetic control. Sharpness is the only active check; exposure, compression, and photo-text consistency are planned.*
+*Preview of the earlier sharpness-only demo with a synthetic control.*
 
-Run from the project root and open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Choose one JPEG, PNG or WebP file. The results panel shows the preview and the result of each available check. For now, only sharpness is scored; planned checks are marked unavailable. Close the server with Ctrl+C. Use `--port 8001` and the corresponding URL if port 8000 is busy.
+Run from the project root and open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Choose one JPEG, PNG or WebP file. The results panel shows the preview and the result of each available check. Sharpness and experimental exposure are scored independently. The summary passes only if neither check raises a warning, and does not guarantee marketplace acceptance. Compression and photo-text consistency are marked unavailable. Close the server with Ctrl+C. Use `--port 8001` and the corresponding URL if port 8000 is busy.
 
 ```bash
 uv sync --locked
@@ -23,7 +23,7 @@ uv run --locked python -m marketplace_ai.demo
 
 The browser sends the photo only over loopback to the Python process, which decodes and scores it in memory. The demo keeps no photo files and uses no external API or telemetry. Files up to 12 MiB and 16 megapixels are supported.
 
-The score is native-resolution variance of Laplacian, in squared grayscale intensity units. The Python backend uses the benchmark's EXIF orientation, white background for transparency and 8-bit grayscale conversion. It flags `score <= 34.78266840648346`, the frozen validation cutoff from the [step 2 comparison](docs/BLUR_COMPARISON.md). The decision uses the full-precision score and the display rounds it. The result describes a possible warning calibrated on simulated Gaussian blur. Accuracy on natural blur awaits human validation.
+The score is native-resolution variance of Laplacian, in squared grayscale intensity units. The Python backend uses the benchmark's EXIF orientation, white background for transparency and 8-bit grayscale conversion. It flags `score <= 34.78266840648346`, the frozen validation cutoff from the [step 2 comparison](docs/BLUR_COMPARISON.md). The decision uses the full-precision score and the display rounds it. The result describes a possible warning calibrated on simulated Gaussian blur. Accuracy on natural blur awaits human validation. The [exposure pilot](docs/EXPOSURE_PILOT.md) used simulated brightness changes. Its global histogram can be influenced by the background, and its score does not determine acceptance by a marketplace.
 
 Use the language selector at the top right to switch between Spanish and English. The expected outcomes below are shown in English. Generate three synthetic controls locally with the command below. Select `sharp.png` and expect **No blur detected**. Select `blurred.png` and expect **Possible blur**. Then select `invalid.jpg` and check that the page shows an error and clears the preceding preview and score. Try the same sequence at a narrow browser width.
 

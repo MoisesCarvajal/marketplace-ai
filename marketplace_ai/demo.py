@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image
 
 from .dataset.images import oriented_rgb
+from .exposure import classify_exposure
 from .sharpness import variance_of_laplacian
 
 
@@ -30,16 +31,21 @@ CSP = (
 )
 
 
-def analyze_photo(content: bytes) -> dict[str, float | bool]:
+def analyze_photo(content: bytes) -> dict[str, object]:
     with Image.open(BytesIO(content), formats=IMAGE_FORMATS) as image:
         if image.width * image.height > MAX_PIXELS:
             raise ValueError("La foto supera los 16 megapíxeles.")
         if min(image.size) < 3:
             raise ValueError("La foto debe medir al menos 3 × 3 píxeles.")
-        pixels = np.asarray(oriented_rgb(image).convert("L"))
+        grayscale = oriented_rgb(image).convert("L")
+        pixels = np.asarray(grayscale)
+        exposure = classify_exposure(grayscale.histogram())
 
     score = variance_of_laplacian(pixels)
-    return {"score": score, "threshold": LAPLACIAN_THRESHOLD, "possible_blur": score <= LAPLACIAN_THRESHOLD}
+    return {
+        "score": score, "threshold": LAPLACIAN_THRESHOLD,
+        "possible_blur": score <= LAPLACIAN_THRESHOLD, "exposure": exposure,
+    }
 
 
 class DemoHandler(BaseHTTPRequestHandler):

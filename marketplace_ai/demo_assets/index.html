@@ -72,10 +72,28 @@
           </div>
           </div>
         </li>
-        <li class="check-card"><h3 data-en="Exposure">Exposición</h3><span data-en="Disabled">Deshabilitada</span></li>
+        <li class="check-card check-active">
+          <h3 data-en="Exposure">Exposición</h3>
+          <span data-en="Experimental">Experimental</span>
+          <div aria-live="polite" aria-atomic="true">
+            <div id="exposure-result" class="result" hidden>
+              <p id="exposure-verdict" class="verdict"></p>
+              <div class="measurement">
+                <p class="metric" data-en="Bright share minus dark share">Proporción clara menos proporción oscura</p>
+                <p id="exposure-score" class="score"></p>
+              </div>
+            </div>
+          </div>
+        </li>
         <li class="check-card"><h3 data-en="Compression">Compresión</h3><span data-en="Disabled">Deshabilitada</span></li>
         <li class="check-card"><h3 data-en="Photo and text consistency">Coherencia entre foto y texto</h3><span data-en="Disabled">Deshabilitada</span></li>
       </ul>
+    </section>
+
+    <section id="overall-result" class="overall-result" aria-labelledby="overall-title" aria-live="polite" hidden>
+      <h2 id="overall-title" data-en="Marketplace photo pre-check">Revisión previa para el marketplace</h2>
+      <p id="overall-verdict" class="verdict"></p>
+      <p data-en="Based on sharpness and experimental exposure only. This is not official approval from any marketplace.">Solo evalúa nitidez y exposición experimental. No equivale a una aprobación oficial del marketplace.</p>
     </section>
 
     <aside class="limitations" aria-labelledby="limitations-title">
@@ -83,6 +101,7 @@
       <div>
         <h2 id="limitations-title" data-en="How to interpret the result">Cómo interpretar el resultado</h2>
         <p data-en="The detector was evaluated on simulated blur. Performance on natural blur still needs human validation.">El detector se evaluó con desenfoque simulado. Su rendimiento ante el desenfoque natural sigue pendiente de validación humana.</p>
+        <p data-en="Exposure is a separate experimental check evaluated on simulated brightness changes. Backgrounds can affect the score. It does not determine whether a marketplace will accept the photo.">Exposición es un control experimental separado, evaluado con cambios simulados de brillo. El fondo puede afectar el puntaje. El resultado no determina si un marketplace aceptará la foto.</p>
       </div>
     </aside>
   </main>
