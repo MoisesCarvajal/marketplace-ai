@@ -141,7 +141,20 @@ p, h1, h2 { margin: 0; }
     linear-gradient(currentColor, currentColor) center / 2px 14px no-repeat;
 }
 
-.feedback { margin-top: 20px; }
+.analysis-hint { color: var(--muted); margin: 6px 0 10px; }
+.score-title { margin: 20px 0 6px; font-size: 1rem; }
+.feedback { margin: 0; }
+.pending-results { margin: 14px 0 0; font-size: .88rem; }
+.pending-results div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.pending-results dt { font-weight: 600; }
+.pending-results dd { margin: 0; color: var(--muted); }
 .file-name {
   margin-bottom: 8px;
   color: var(--muted);
@@ -251,8 +264,8 @@ p, h1, h2 { margin: 0; }
 .limitations h2 { font-size: .9rem; }
 .limitations p { font-size: .85rem; margin-top: 2px; }
 
-#nitidez { scroll-margin-top: 20px; }
-#nitidez:focus-visible { outline: 3px solid #218d69; outline-offset: 4px; }
+#resultados { scroll-margin-top: 20px; }
+#resultados:focus-visible { outline: 3px solid #218d69; outline-offset: 4px; }
 .checks { margin-bottom: 28px; }
 .checks h2 { font-size: 1.35rem; }
 .checks > p { color: var(--muted); margin-top: 4px; }

@@ -14,7 +14,7 @@ Marketplace AI is a project for checking the quality of online marketplace listi
 
 *Demo preview with a synthetic control. Sharpness is the only active check; exposure, compression, and photo-text consistency are planned.*
 
-Run from the project root and open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Select a JPEG, PNG or WebP and the page will show a preview, the decision and the sharpness score. Close the server with Ctrl+C. Use `--port 8001` and the corresponding URL if port 8000 is busy.
+Run from the project root and open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Choose one JPEG, PNG or WebP file. The results panel shows the preview and the result of each available check. For now, only sharpness is scored; planned checks are marked unavailable. Close the server with Ctrl+C. Use `--port 8001` and the corresponding URL if port 8000 is busy.
 
 ```bash
 uv sync --locked
