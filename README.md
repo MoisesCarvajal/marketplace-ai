@@ -12,7 +12,7 @@ Marketplace AI is a project for checking the quality of online marketplace listi
 
 ![Marketplace AI demo showing a synthetic control and its sharpness result](docs/figures/blur-demo-preview.png)
 
-*Demo preview with a synthetic control. Your photos are scored locally.*
+*Demo preview with a synthetic control. Sharpness is the only active check; exposure, compression, and photo-text consistency are planned.*
 
 Run from the project root and open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Select a JPEG, PNG or WebP and the page will show a preview, the decision and the sharpness score. Close the server with Ctrl+C. Use `--port 8001` and the corresponding URL if port 8000 is busy.
 
@@ -25,7 +25,7 @@ The browser sends the photo only over loopback to the Python process, which deco
 
 The score is native-resolution variance of Laplacian, in squared grayscale intensity units. The Python backend uses the benchmark's EXIF orientation, white background for transparency and 8-bit grayscale conversion. It flags `score <= 34.78266840648346`, the frozen validation cutoff from the [step 2 comparison](docs/BLUR_COMPARISON.md). The decision uses the full-precision score and the display rounds it. The result describes a possible warning calibrated on simulated Gaussian blur. Accuracy on natural blur awaits human validation.
 
-Generate three synthetic controls locally with the command below. Select `sharp.png` and expect **No se detectó desenfoque**. Select `blurred.png` and expect **Posible desenfoque**. Then select `invalid.jpg` and check that the page shows an error and clears the preceding preview and score. Try the same sequence at a narrow browser width.
+The interface is in Spanish; the expected outcomes below are translated into English. Generate three synthetic controls locally with the command below. Select `sharp.png` and expect **No blur detected**. Select `blurred.png` and expect **Possible blur**. Then select `invalid.jpg` and check that the page shows an error and clears the preceding preview and score. Try the same sequence at a narrow browser width.
 
 ```bash
 uv run --locked python -m scripts.demo_controls

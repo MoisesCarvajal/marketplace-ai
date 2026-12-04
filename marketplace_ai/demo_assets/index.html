@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Revisión de nitidez · Marketplace AI</title>
+  <title>Análisis de publicaciones | Marketplace AI</title>
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
 </head>
@@ -18,13 +18,13 @@
 
   <main class="shell">
     <section class="intro">
-      <h1>Revisa la <span>nitidez</span> de tu foto</h1>
-      <p>Comprueba si hay señales de desenfoque en una foto de producto.</p>
+      <h1>Revisa tu publicación <span>antes de subirla</span></h1>
+      <p>Marketplace AI es una herramienta local para revisar las fotos y el texto de una publicación. Hoy puedes comprobar la nitidez de una foto de producto sin enviarla a internet.</p>
     </section>
 
     <div class="workspace">
       <section class="controls" aria-labelledby="input-title">
-        <h2 id="input-title">Foto de producto</h2>
+        <h2 id="input-title">Revisar nitidez</h2>
         <p class="file-hint" id="file-hint">JPEG, PNG o WebP · hasta 12 MiB y 16 MP</p>
         <label class="select">
           <input id="photo" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
@@ -62,6 +62,16 @@
         <p>El detector se evaluó con desenfoque simulado. Su rendimiento ante el desenfoque natural sigue pendiente de validación humana.</p>
       </div>
     </aside>
+    <section class="checks" aria-labelledby="checks-title">
+      <h2 id="checks-title">Controles de la publicación</h2>
+      <p>Por ahora solo está disponible la revisión de nitidez.</p>
+      <ul class="checks-list">
+        <li><a class="check-card check-active" href="#photo"><strong>Nitidez</strong><span>Disponible</span></a></li>
+        <li><div class="check-card"><strong>Exposición</strong><span>Previsto</span></div></li>
+        <li><div class="check-card"><strong>Compresión</strong><span>Previsto</span></div></li>
+        <li><div class="check-card"><strong>Coherencia entre foto y texto</strong><span>Previsto</span></div></li>
+      </ul>
+    </section>
   </main>
 </body>
 </html>
