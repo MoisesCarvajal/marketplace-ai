@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Marketplace AI ABO manifest row, schema 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "asset_id", "source_image_id", "product_id", "product_type",
+    "source_url", "source_sha256", "attribution", "license", "license_url", "path",
+    "transform", "severity", "parameters", "label_origin", "width", "height", "format",
+    "sha256", "pixel_sha256", "group_id", "split"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "asset_id": {"type": "string", "minLength": 1},
+    "source_image_id": {"type": "string", "minLength": 1},
+    "product_id": {"type": "string", "minLength": 1},
+    "product_type": {"type": "string", "minLength": 1},
+    "source_url": {"type": "string", "format": "uri"},
+    "source_sha256": {"$ref": "#/$defs/sha256"},
+    "attribution": {"const": "Amazon.com"},
+    "license": {"const": "CC-BY-4.0"},
+    "license_url": {"const": "https://creativecommons.org/licenses/by/4.0/"},
+    "path": {"type": "string", "minLength": 1},
+    "transform": {"enum": ["original", "gaussian_blur", "underexposure", "overexposure", "resolution_reduction", "jpeg_compression"]},
+    "severity": {"type": "integer", "minimum": 0},
+    "parameters": {"type": "object"},
+    "label_origin": {"enum": ["unlabeled_original", "synthetic"]},
+    "width": {"type": "integer", "minimum": 1},
+    "height": {"type": "integer", "minimum": 1},
+    "format": {"enum": ["JPEG", "PNG"]},
+    "sha256": {"$ref": "#/$defs/sha256"},
+    "pixel_sha256": {"$ref": "#/$defs/sha256"},
+    "group_id": {"type": "string", "minLength": 1},
+    "split": {"enum": ["train", "validation", "test"]}
+  },
+  "if": {"properties": {"transform": {"const": "original"}}},
+  "then": {
+    "properties": {
+      "severity": {"const": 0}, "parameters": {"maxProperties": 0},
+      "label_origin": {"const": "unlabeled_original"}, "path": {"pattern": "^originals/"}
+    }
+  },
+  "else": {
+    "properties": {
+      "severity": {"minimum": 1}, "parameters": {"minProperties": 1},
+      "label_origin": {"const": "synthetic"}, "path": {"pattern": "^variants/"}
+    }
+  },
+  "$defs": {"sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+}

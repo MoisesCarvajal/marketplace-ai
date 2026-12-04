@@ -1,0 +1,91 @@
+seed = 42
+sample_size = 120
+annotation_size = 36
+categories = [
+  "BACKPACK", "BOOT", "CELLULAR_PHONE_CASE", "CHAIR", "DRINKING_CUP", "GROCERY",
+  "HEALTH_PERSONAL_CARE", "KITCHEN", "LAMP", "PET_SUPPLIES", "SHOES", "SPORTING_GOODS",
+]
+
+[splits]
+train = 70
+validation = 15
+test = 15
+
+[transforms]
+gaussian_blur = [1.5, 3.0, 6.0, 12.0, 24.0]
+underexposure = [0.75, 0.45]
+overexposure = [1.25, 1.7]
+resolution_reduction = [0.75, 0.4]
+jpeg_compression = [45, 15]
+
+# Source identities from the published v0.1.0 pilot. Byte and oriented RGB
+# hashes also keep copies of these inputs out of validation and test.
+[[pilot]]
+image_id = "71ObhmFrZRL"
+product_id = "B07TG41L83"
+object_path = "34/349cb4a1.jpg"
+sha256 = "f2bdf52801cb3af29be6c09a5f46f9dcd21480d58f730ef08575fd5167c7968e"
+pixel_sha256 = "93a8018648b354e6c7842a3e811cdc5e8dbb0bbfc93e5b1924ddac38ebe3dee5"
+
+[[pilot]]
+image_id = "712zAms1HnL"
+product_id = "B07KZG2TVN"
+object_path = "c1/c1f00ed0.jpg"
+sha256 = "f6a3132b182a13dbc0270700e7b1f6c1d8e03af469dfb91627de0c6a9b06b4ac"
+pixel_sha256 = "89be7fbcdb18ffc355535b1dcd2cf099408f4da83a999cac2afd85ad92fd5a2f"
+
+[[pilot]]
+image_id = "71+n0jPgtVL"
+product_id = "B07XZK5XB9"
+object_path = "c2/c2731b9e.jpg"
+sha256 = "4d68e8fdb62e003c1a146b52e8d52f15bde17161c92c3505041cf062c30cb86e"
+pixel_sha256 = "3bb148d37205778e144300044b5ef6c9b2ed854a4c34e9526cc19c7491d87d59"
+
+[[pilot]]
+image_id = "81DYPJ7mPnL"
+product_id = "B0713Y7MX2"
+object_path = "1e/1e43a1e5.jpg"
+sha256 = "104f41db1b2c4ada70a29ed5ea9ffead79b53087c748ab7419cfbebc68f19c85"
+pixel_sha256 = "81024b9975d47ff7802d97c14c45802c0a77b632303248d062e741ade4b53eb0"
+
+[[pilot]]
+image_id = "71lR9kq8MmL"
+product_id = "B07B4QLV84"
+object_path = "cb/cbffcc36.jpg"
+sha256 = "a31d3efc3116dcabf4d3734a59f6ebe4b75ddfd5a7e46b8f73249b8f6a1af99b"
+pixel_sha256 = "5298aba965df8810a4b1c1d9e384a73b84164c116cb957af6b20aa283eae0649"
+
+[[pilot]]
+image_id = "91XcWYt+0OL"
+product_id = "B07H37JMCX"
+object_path = "e9/e96c338b.jpg"
+sha256 = "2d78c92c6a9934704bbb20dd415628afeb227d3c51718d17c6f600acc9d54606"
+pixel_sha256 = "a98fcafba11843a4a0a3854c5dd2ad778c4e4a03d229796befe30df9557e8ca9"
+
+[[pilot]]
+image_id = "61gWKajTaqL"
+product_id = "B081NY3H42"
+object_path = "9e/9ee2ccca.jpg"
+sha256 = "24e69d853c2d3d8fa2c51feaba334d240cbd2cdead05a06135a0164494ab68c5"
+pixel_sha256 = "5d5415748da74ad980df311325e002f1a51e7e2b11d498047794ae9e1bc080de"
+
+[[pilot]]
+image_id = "61x0J-DdZBL"
+product_id = "B08BYF4MJR"
+object_path = "67/67c6335d.jpg"
+sha256 = "5b6f523d9b0a623fd1dfb5a2a0e889f825141fed567fb22df352c4c2b4ced570"
+pixel_sha256 = "44f88618d3f3ee5ae37163287333899071cec411f6a062bab6cb310c96b89e3e"
+
+[[pilot]]
+image_id = "61Tc9zce7VL"
+product_id = "B07FY5RC4B"
+object_path = "ce/ce6201eb.jpg"
+sha256 = "bd971b19e5ef98b03674742ae08f1e921eb4d2802fb957d6107479e3df500f14"
+pixel_sha256 = "4696dc1741e3b555efc6f5c31d254081e643ca20ae71f350b0c6fd66b0ac070f"
+
+[[pilot]]
+image_id = "61oE2Ce-mUL"
+product_id = "B07255V34N"
+object_path = "86/86af2f26.jpg"
+sha256 = "9905253225cf3e11bad3c02c1756ccf19fe8f17c6c185e545d1631f09b959eb2"
+pixel_sha256 = "49b1c550ef9771502632acca589450be82799dfde489d87b1c6492fb2c8e7c62"
