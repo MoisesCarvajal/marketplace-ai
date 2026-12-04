@@ -19,24 +19,13 @@
   <main class="shell">
     <section class="intro">
       <h1>Revisa tu publicación <span>antes de subirla</span></h1>
-      <p>Marketplace AI te ayuda a preparar una publicación para los requisitos de calidad de las tiendas en línea. Primero revisa los controles. Luego selecciona una sola foto para ver los resultados disponibles. Hoy puedes comprobar la nitidez de una foto de producto sin enviarla a internet.</p>
+      <p>Los requisitos de calidad de una publicación varían según la tienda en línea: algunas plataformas piden más controles que otras. Marketplace AI te ayuda a revisar una foto de producto antes de publicarla, sin enviarla a internet.</p>
     </section>
 
-    <section class="checks" aria-labelledby="checks-title">
-      <h2 id="checks-title">1. Controles de la publicación</h2>
-      <p>Consulta qué se puede evaluar en tu publicación. Por ahora solo se calcula la nitidez.</p>
-      <ul class="checks-list">
-        <li><a class="check-card check-active" href="#resultados"><strong>Nitidez</strong><span>Disponible</span></a></li>
-        <li><div class="check-card"><strong>Exposición</strong><span>Previsto</span></div></li>
-        <li><div class="check-card"><strong>Compresión</strong><span>Previsto</span></div></li>
-        <li><div class="check-card"><strong>Coherencia entre foto y texto</strong><span>Previsto</span></div></li>
-      </ul>
-    </section>
-
-    <div class="workspace" id="resultados" tabindex="-1">
+    <div class="workspace">
       <section class="controls" aria-labelledby="input-title">
-        <h2 id="input-title">2. Resultados del análisis</h2>
-        <p class="analysis-hint">Selecciona una sola foto. Aquí verás el resultado de cada control disponible.</p>
+        <h2 id="input-title">Sube aquí tu imagen</h2>
+        <p class="analysis-hint">Selecciona una sola foto y revisa debajo el resultado de cada función habilitada.</p>
         <p class="file-hint" id="file-hint">JPEG, PNG o WebP · hasta 12 MiB y 16 MP</p>
         <label class="select">
           <input id="photo" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
@@ -44,24 +33,10 @@
           <span class="plus" aria-hidden="true"></span>
           <span>Seleccionar foto</span>
         </label>
-        <h3 class="score-title">Nitidez</h3>
         <div class="feedback" aria-live="polite" aria-atomic="true">
           <p id="file-name" class="file-name" hidden></p>
           <p id="status" class="status">Tu foto se analiza en este dispositivo.</p>
-          <div id="result" class="result" hidden>
-            <p id="verdict" class="verdict"></p>
-            <div class="measurement">
-              <p class="metric">Varianza del Laplaciano</p>
-              <p id="score" class="score"></p>
-              <p class="threshold">Umbral <span id="threshold"></span></p>
-            </div>
-          </div>
         </div>
-        <dl class="pending-results" aria-label="Controles sin puntaje">
-          <div><dt>Exposición</dt><dd>No disponible</dd></div>
-          <div><dt>Compresión</dt><dd>No disponible</dd></div>
-          <div><dt>Coherencia entre foto y texto</dt><dd>No disponible</dd></div>
-        </dl>
       </section>
 
       <section class="preview" aria-label="Vista previa">
@@ -72,6 +47,30 @@
         <img id="preview-image" alt="Vista previa de la foto seleccionada" hidden>
       </section>
     </div>
+
+    <section class="checks" aria-labelledby="checks-title">
+      <h2 id="checks-title">Resultados del análisis</h2>
+      <p>Consulta los puntajes disponibles. Las funciones deshabilitadas no generan resultados.</p>
+      <ul class="checks-list">
+        <li class="check-card check-active">
+          <h3>Nitidez</h3>
+          <span>Habilitada</span>
+          <div aria-live="polite" aria-atomic="true">
+          <div id="result" class="result" hidden>
+            <p id="verdict" class="verdict"></p>
+            <div class="measurement">
+              <p class="metric">Varianza del Laplaciano</p>
+              <p id="score" class="score"></p>
+              <p class="threshold">Umbral <span id="threshold"></span></p>
+            </div>
+          </div>
+          </div>
+        </li>
+        <li class="check-card"><h3>Exposición</h3><span>Deshabilitada</span></li>
+        <li class="check-card"><h3>Compresión</h3><span>Deshabilitada</span></li>
+        <li class="check-card"><h3>Coherencia entre foto y texto</h3><span>Deshabilitada</span></li>
+      </ul>
+    </section>
 
     <aside class="limitations" aria-labelledby="limitations-title">
       <span class="info-mark" aria-hidden="true">i</span>
