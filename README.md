@@ -25,7 +25,7 @@ The browser sends the photo only over loopback to the Python process, which deco
 
 The score is native-resolution variance of Laplacian, in squared grayscale intensity units. The Python backend uses the benchmark's EXIF orientation, white background for transparency and 8-bit grayscale conversion. It flags `score <= 34.78266840648346`, the frozen validation cutoff from the [step 2 comparison](docs/BLUR_COMPARISON.md). The decision uses the full-precision score and the display rounds it. The result describes a possible warning calibrated on simulated Gaussian blur. Accuracy on natural blur awaits human validation.
 
-The interface is in Spanish; the expected outcomes below are translated into English. Generate three synthetic controls locally with the command below. Select `sharp.png` and expect **No blur detected**. Select `blurred.png` and expect **Possible blur**. Then select `invalid.jpg` and check that the page shows an error and clears the preceding preview and score. Try the same sequence at a narrow browser width.
+Use the language selector at the top right to switch between Spanish and English. The expected outcomes below are shown in English. Generate three synthetic controls locally with the command below. Select `sharp.png` and expect **No blur detected**. Select `blurred.png` and expect **Possible blur**. Then select `invalid.jpg` and check that the page shows an error and clears the preceding preview and score. Try the same sequence at a narrow browser width.
 
 ```bash
 uv run --locked python -m scripts.demo_controls
